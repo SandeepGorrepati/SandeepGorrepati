@@ -1,48 +1,51 @@
-# Hi, I'm Sandeep Gorrepati
+# Sandeep Gorrepati
 
-**Entry-Level Design Verification Engineer | SystemVerilog · UVM · SVA · Formal · cocotb**
+**Design Verification / Pre-Silicon Verification | SystemVerilog · UVM · SVA · Python**
 
-2025 ECE graduate building and verifying digital hardware. My strongest work is in
-protocol verification, self-checking testbenches, assertion-based verification,
-functional coverage, formal property checking, RTL debug, and CPU microarchitecture.
+2025 ECE graduate building digital hardware and self-checking verification environments.
+My work focuses on protocol checking, reference-model scoreboards, CPU RTL debug,
+scoped coverage and reproducible regressions.
 
-India · targeting Bengaluru; open to relocation across India, Singapore, Malaysia and Taiwan  
-[LinkedIn](https://linkedin.com/in/sandeep-gorrepati-vlsi) · sandeep2gvn@gmail.com
+Based in Rajahmundry, India · Bengaluru preferred · open to relocation  
+[LinkedIn](https://linkedin.com/in/sandeep-gorrepati-vlsi) · [Email](mailto:sandeep2gvn@gmail.com)
 
-## Flagship engineering work
+## Start here: four main projects
 
-| Project | Engineering proof | Reproducible result |
+| Project | Engineering work | Evidence |
 |---|---|---|
-| [AXI4-Lite UVM Verification](https://github.com/SandeepGorrepati/axi4lite-uvm-verification) | UVM agent, sequences, driver, monitor, reference-model scoreboard, coverage, SVA and formal response-policy proofs | Free Verilator UVM sanity/regression/RAL PASS; regression 344 writes/108 reads, zero errors; actual-DUT bounded formal (24 steps) |
-| [RV32I 5-Stage Pipelined Core](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core) | Pipeline RTL, forwarding, load-use stalls, branch flushing and reference-model instruction tests | 44 Python-oracle programs plus retirement/decode checks; writeback dependency bug found and fixed |
-| [AI MAC-Array Verification](https://github.com/SandeepGorrepati/ai-mac-array-verification) | Signed 4×4 MAC matrix engine, saturation/overflow checking and independent Python model | Six parameter configurations, 2,022 Python-oracle matrix comparisons; 11 explicitly defined manual coverage bins |
-| [SPI Master cocotb Verification](https://github.com/SandeepGorrepati/spi-master-cocotb) | Python slave BFM, scoreboard and all CPOL/CPHA combinations | 48 self-checked transfers, 0 mismatches |
-| [DDR Controller Verification](https://github.com/SandeepGorrepati/ddr-controller-verification) | Simplified memory-controller verification with self-checking transaction and data-integrity tests | 2,200 traffic cycles and 1,329 read responses checked against a Python cycle oracle; not a full DDR controller |
-| [AXI4-Lite to PCIe-Style Bridge](https://github.com/SandeepGorrepati/axi4-lite-pcie-bridge) | Educational AXI4-Lite-to-packet-interface RTL and FSM verification | 1,075 oracle write/read pairs; independent AW/W, AXI/packet stalls, error routing; not PCIe-compliant |
-| [Synthesis and Netlist Equivalence](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow) | Fresh generic synthesis, RTL/gate simulation, formal equivalence | 8,200 vectors per implementation; all 32 output equivalence bits proven; physical design remains exploratory |
+| [AXI4-Lite UVM verification](https://github.com/SandeepGorrepati/axi4lite-uvm-verification) | UVM agent, scoreboard, RAL, covergroups, SVA, independent protocol oracle and actual-DUT bounded safety checks | Verilator/UVM regression: 344 writes, 108 reads, zero data/response mismatches or UVM errors/fatals. Separate 1,075-pair oracle detects two RTL mutants; bounded safety through 24 steps on a four-word instance. |
+| [Five-stage RISC-V CPU](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core) | RV32I-subset RTL, forwarding, load-use stalls, branch/JAL flushes and retirement tracking | 44 Python-oracle programs plus retirement/decode checks; delayed-writeback dependency and retirement-accounting defects found and fixed. |
+| [Memory-controller verification](https://github.com/SandeepGorrepati/ddr-controller-verification) | Modular SystemVerilog testbench and independent cycle oracle for a 256×32 request/response memory | 2,200 traffic cycles and 1,329 read responses checked, including pipelined reads, mixed traffic and reset cancellation. |
+| [Signed matrix MAC verification](https://github.com/SandeepGorrepati/ai-mac-array-verification) | Independent Python model for signed arithmetic, saturation, streaming latency and reset | 2,022 matrix comparisons across six configurations; all 11 defined manual coverage bins hit. |
 
-## Technical stack
+Each repository documents its tests, commands, results and limitations.
+The CPU implements a subset of RV32I; the memory project is not a DDR4 controller;
+the MAC is a matrix compute block rather than a complete AI accelerator.
+Coverage results apply to the explicitly defined bins and runs.
 
-- **Verification:** UVM, constrained-random stimulus, functional coverage, SVA,
-  reference-model scoreboards, regression automation, bug injection
-- **Formal:** Yosys bounded SAT and combinational equivalence; separate simplified-policy SymbiYosys/Z3 induction experiments
-- **RTL and architecture:** SystemVerilog, Verilog, RV32I pipelines, FSMs, AXI4-Lite,
-  APB and SPI
-- **Automation:** Python, cocotb, Make, GitHub Actions and Linux
-- **Open-source flows:** Icarus Verilog, Verilator, Yosys, OpenSTA and OpenROAD
+## Supporting work
 
-Commercial simulator names are not presented as hands-on experience; the repositories
-focus on reproducible methodology using accessible tools.
+These are separate protocol and tooling exercises, rather than additional flagship projects.
 
-## What I can discuss in an interview
+| Area | Repository | Distinct purpose |
+|---|---|---|
+| Protocol translation | [AXI4-Lite packet bridge](https://github.com/SandeepGorrepati/axi4-lite-pcie-bridge) | Independent AW/W capture, packet backpressure and completion/error routing; 1,075 oracle write/read pairs. Educational packet format, not PCIe-compliant hardware. |
+| Serial protocol DV | [SPI master with cocotb](https://github.com/SandeepGorrepati/spi-master-cocotb) | Slave BFM and bidirectional scoreboard across four CPOL/CPHA modes. |
+| Register-interface DV | [APB register file with cocotb](https://github.com/SandeepGorrepati/apb-regfile-cocotb) | SETUP/ACCESS sequencing, reference-model checking and error paths. |
+| Synthesis verification | [RTL synthesis and equivalence](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow) | 32-bit combinational ALU; 8,200 oracle vectors against RTL and a fresh generic netlist; 32 output-bit equivalence cells proven. No completed physical-design flow. |
 
-- Root-causing RV32I branch decode and delayed-writeback defects from failing self-checking tests
-- Designing AXI4-Lite monitors, response prediction, SVA and formal properties
-- Closing functional-coverage gaps with directed tests
-- Verifying signed arithmetic, saturation and pipeline latency in a MAC array
-- Building protocol BFMs and reference models in SystemVerilog and Python
+### Additional learning exercises
 
-## Current target
+- [Scan-chain and stuck-at ATPG](https://github.com/SandeepGorrepati/dft-scan-atpg): small educational DFT exercise.
+- [Registered-ALU synthesis / timing lab](https://github.com/SandeepGorrepati/synth-sta): separate 8-bit registered ALU, synthesis reports and an OpenSTA script; logic-depth estimates are not measured timing signoff.
+- [Earlier standalone AXI assertion demo](https://github.com/SandeepGorrepati/axi-lite-sva-covergroup-proof): historical example. The main AXI repository above is the maintained portfolio reference.
 
-Entry-level **Design Verification, Pre-Silicon Verification, RTL/Digital Design,
-Emulation or hardware-heavy Validation** roles.
+## Technical focus
+
+- **Verification:** SystemVerilog, UVM/RAL, scoreboards, constrained stimulus, SVA, functional coverage and protocol debug.
+- **RTL:** Verilog/SystemVerilog, FSMs, pipelines, hazards/forwarding and AXI4-Lite interfaces.
+- **Automation:** Python, cocotb, Make, GitHub Actions, Git and Linux.
+- **Executed main-project flows:** Icarus Verilog, Verilator/UVM and Yosys simulation/formal/synthesis workflows.
+
+Seeking entry-level **Design Verification / Pre-Silicon Verification**, followed by
+**RTL / Digital Design** and **hardware-focused Validation / Emulation** opportunities.
