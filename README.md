@@ -33,7 +33,7 @@ These are separate protocol and tooling exercises, rather than additional flagsh
 | Protocol translation | [AXI4-Lite packet bridge](https://github.com/SandeepGorrepati/axi4-lite-pcie-bridge) | Independent AW/W capture, packet backpressure and completion/error routing; 1,075 oracle write/read pairs. Educational packet format, not PCIe-compliant hardware. |
 | Serial protocol DV | [SPI master with cocotb](https://github.com/SandeepGorrepati/spi-master-cocotb) | Slave BFM and bidirectional scoreboard over 48 transfers across four CPOL/CPHA modes. |
 | Register-interface DV | [APB register file with cocotb](https://github.com/SandeepGorrepati/apb-regfile-cocotb) | SETUP/ACCESS sequencing, six passing tests and three detected mutations. |
-| Synthesis verification | [RTL synthesis and equivalence](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow) | 32-bit combinational ALU; 8,200 oracle vectors against RTL and a fresh generic netlist; 32 output-bit equivalence cells proven. No completed physical-design flow. |
+| Physical implementation | [Sky130 HD ALU](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow/tree/main/physical) | Routed 32-bit combinational ALU with OpenROAD, SPEF extraction and GDSII readback. Local KLayout checks recorded zero markers in the supplied DRC deck and 101 terminal matches with an adapted LVS deck. Educational flow without foundry signoff. |
 
 ### Additional learning exercises
 
