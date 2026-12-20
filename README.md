@@ -9,7 +9,35 @@ scoped coverage and reproducible regressions.
 Based in Rajahmundry, India · Bengaluru preferred · open to relocation  
 [LinkedIn](https://linkedin.com/in/sandeep-gorrepati-vlsi) · [Email](mailto:sandeep2gvn@gmail.com)
 
-## Start here: four main projects
+## Verification lab
+
+![Expected memory signals through reset and distribution of 46 RV32I test programs](https://github.com/SandeepGorrepati/SandeepGorrepati/raw/main/lab/memory-rv32i.svg)
+
+A read accepted at cycle 998 is cancelled by reset at 999. The trace shows the [Python model’s expected signals](https://github.com/SandeepGorrepati/ddr-controller-verification/blob/0dcb20295393930e8a231d9d1d6520e6d2c9bd47/scripts/gen_stress.py). The [CPU program mix](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core/tree/668dabe16c2687bc44774d0ecde6c69c43109799) shows the scope of the register comparison.
+
+[Download the interactive lab](https://raw.githubusercontent.com/SandeepGorrepati/SandeepGorrepati/main/lab/Verification-Lab.html) · [View source](https://github.com/SandeepGorrepati/SandeepGorrepati/blob/main/lab/Verification-Lab.html)
+
+Save the HTML file and open it in a browser to replay 2,200 cycles. The trace is recorded. The dashboard checks public GitHub Actions runs every five minutes while open.
+
+<details open>
+<summary>Workflow status on main</summary>
+
+Select a badge to inspect the run logs and available artifacts. GitHub may cache badge images.
+
+| Project | Workflows |
+|---|---|
+| [AXI4-Lite UVM](https://github.com/SandeepGorrepati/axi4lite-uvm-verification) | [![AXI4-Lite UVM regression](https://github.com/SandeepGorrepati/axi4lite-uvm-verification/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/axi4lite-uvm-verification/actions/workflows/regression.yml?query=branch%3Amain) [![AXI4-Lite UVM formal](https://github.com/SandeepGorrepati/axi4lite-uvm-verification/actions/workflows/formal.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/axi4lite-uvm-verification/actions/workflows/formal.yml?query=branch%3Amain) [![AXI4-Lite UVM uvm](https://github.com/SandeepGorrepati/axi4lite-uvm-verification/actions/workflows/uvm.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/axi4lite-uvm-verification/actions/workflows/uvm.yml?query=branch%3Amain) |
+| [RV32I pipeline](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core) | [![RV32I pipeline regression](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core/actions/workflows/regression.yml?query=branch%3Amain) [![RV32I pipeline lint](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core/actions/workflows/lint.yml?query=branch%3Amain) |
+| [Memory controller](https://github.com/SandeepGorrepati/ddr-controller-verification) | [![Memory controller regression](https://github.com/SandeepGorrepati/ddr-controller-verification/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/ddr-controller-verification/actions/workflows/regression.yml?query=branch%3Amain) [![Memory controller lint](https://github.com/SandeepGorrepati/ddr-controller-verification/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/ddr-controller-verification/actions/workflows/lint.yml?query=branch%3Amain) |
+| [Matrix MAC](https://github.com/SandeepGorrepati/ai-mac-array-verification) | [![Matrix MAC regression](https://github.com/SandeepGorrepati/ai-mac-array-verification/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/ai-mac-array-verification/actions/workflows/regression.yml?query=branch%3Amain) [![Matrix MAC lint](https://github.com/SandeepGorrepati/ai-mac-array-verification/actions/workflows/lint.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/ai-mac-array-verification/actions/workflows/lint.yml?query=branch%3Amain) |
+| [AXI4-Lite bridge](https://github.com/SandeepGorrepati/axi4-lite-pcie-bridge) | [![AXI4-Lite bridge regression](https://github.com/SandeepGorrepati/axi4-lite-pcie-bridge/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/axi4-lite-pcie-bridge/actions/workflows/regression.yml?query=branch%3Amain) |
+| [ALU synthesis](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow) | [![ALU synthesis verify](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/rtl-to-gdsii-openroad-flow/actions/workflows/verify.yml?query=branch%3Amain) |
+| [SPI master](https://github.com/SandeepGorrepati/spi-master-cocotb) | [![SPI master ci](https://github.com/SandeepGorrepati/spi-master-cocotb/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/spi-master-cocotb/actions/workflows/ci.yml?query=branch%3Amain) |
+| [APB register file](https://github.com/SandeepGorrepati/apb-regfile-cocotb) | [![APB register file ci](https://github.com/SandeepGorrepati/apb-regfile-cocotb/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SandeepGorrepati/apb-regfile-cocotb/actions/workflows/ci.yml?query=branch%3Amain) |
+
+</details>
+
+## Four main projects
 
 | Project | Engineering work | Evidence |
 |---|---|---|
