@@ -6,8 +6,16 @@
 My work focuses on protocol checking, reference-model scoreboards, CPU RTL debug,
 scoped coverage and reproducible regressions.
 
-Based in Rajahmundry, India · Bengaluru preferred · open to relocation  
+Based in Rajahmundry, Andhra Pradesh, India · Open to relocation worldwide  
 [LinkedIn](https://linkedin.com/in/sandeep-gorrepati-vlsi) · [Email](mailto:sandeep2gvn@gmail.com)
+
+## Three verification results you can reproduce
+
+| Question | Experiment | Evidence |
+|---|---|---|
+| Can a wrong register value disappear before the final check? | A second ADDI overwrote an incorrect x1 value. Comparing the PC and x1–x31 at each retirement caught it at step zero. | [46 programs · 2,336 instructions](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core/actions/runs/51946241919) |
+| What happens when a read samples the word being written? | The Icarus test checked this slave’s old-data behavior across all 16 byte masks and three channel arrival orders. A write-first mutation failed as expected. | [48 collisions · 48 independent reads under B stalls](https://github.com/SandeepGorrepati/axi4lite-uvm-verification/actions/runs/51945840814) |
+| Can a CPU exercise a scheduled DRAM model across refresh? | A clock-stepped simulation adapter connected a five-stage core to two banks. The timing checker rejected an early column command. | [192 reference transfers · 4 CPU accesses · x10 = 85](https://github.com/SandeepGorrepati/ddr-controller-verification/actions/runs/51950097610) |
 
 ## Verification lab
 
@@ -43,7 +51,7 @@ Select a badge to inspect the run logs and available artifacts. GitHub may cache
 |---|---|---|
 | [AXI4-Lite UVM verification](https://github.com/SandeepGorrepati/axi4lite-uvm-verification) | Multi-seed UVM, scoreboard, RAL, coverage, mid-transaction reset recovery and response-order SVA | 12 UVM runs across three seeds, plus an isolated unsolicited RVALID assertion at 65 ns. Separate Icarus and actual-DUT 24-step bounded safety. |
 | [Five-stage RISC-V CPU](https://github.com/SandeepGorrepati/rv32i-5stage-pipelined-core) | RV32I-subset RTL including LUI, AUIPC and JALR, forwarding, load-use interlocks, redirects and retirement tracking | 46 Python-oracle programs plus retirement, decode and hazard checks. Yosys SAT checked the interlock truth table. |
-| [Memory-controller verification](https://github.com/SandeepGorrepati/ddr-controller-verification) | Request/response memory regression plus a standalone banked DRAM command/timing model | 2,200 request-oracle cycles with 1,329 read responses, plus 70 command checks for ACT/PRE/RD/WR, refresh, and timing boundaries. |
+| [Memory-controller verification](https://github.com/SandeepGorrepati/ddr-controller-verification) | Request/response memory regression plus a scheduled, banked DRAM model and CPU simulation adapter | 2,200 request-oracle cycles with 1,329 read responses, plus 70 command checks for ACT/PRE/RD/WR, refresh, and timing boundaries. |
 | [Signed matrix MAC verification](https://github.com/SandeepGorrepati/ai-mac-array-verification) | Independent Python model for signed arithmetic, saturation, streaming latency and reset | 2,022 matrix comparisons across six configurations; all 11 defined manual coverage bins hit. |
 
 Each repository documents its tests, commands, results and limitations.
